@@ -1,0 +1,167 @@
+/* GENERAL PAGE STYLE */
+
+body{
+margin:0;
+font-family: Arial, sans-serif;
+color:white;
+
+background-image: url("../images/science-bg.jpg");
+background-size: cover;
+background-position: center;
+background-attachment: fixed;
+}
+
+/* DARK OVERLAY */
+
+body::before{
+content:"";
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,0.6);
+z-index:-1;
+}
+
+
+/* HEADER */
+
+.top{
+text-align:center;
+padding:35px 20px;
+}
+
+
+/* LOGO */
+
+.logo{
+width:80px;
+margin-bottom:10px;
+}
+
+
+/* TITLE */
+
+.top h1{
+font-size:36px;
+margin:5px 0 15px 0;
+}
+
+
+/* NAVIGATION */
+
+nav{
+display:flex;
+flex-wrap:wrap;
+justify-content:center;
+gap:15px;
+}
+
+nav a{
+color:white;
+text-decoration:none;
+font-weight:bold;
+font-size:18px;
+}
+
+nav a:hover{
+color:yellow;
+}
+
+
+/* HERO SECTION */
+
+.hero{
+text-align:center;
+padding:60px 20px;
+}
+
+.hero h2{
+font-size:32px;
+margin-bottom:15px;
+}
+
+.hero p{
+font-size:18px;
+max-width:600px;
+margin:auto;
+line-height:1.5;
+}
+
+.hero-btn{
+display:inline-block;
+margin-top:20px;
+padding:10px 20px;
+background:#ffd700;
+color:black;
+text-decoration:none;
+font-weight:bold;
+border-radius:5px;
+}
+
+.hero-btn:hover{
+background:white;
+}
+
+
+/* LEARNING SECTION */
+
+.learning{
+text-align:center;
+padding:50px 20px;
+}
+
+.learning h2{
+font-size:28px;
+margin-bottom:30px;
+}
+
+
+/* CARDS CONTAINER */
+
+.cards{
+display:flex;
+flex-wrap:wrap;
+justify-content:center;
+gap:20px;
+}
+
+
+/* CARD DESIGN */
+
+.card{
+background:rgba(0,0,0,0.7);
+padding:20px;
+width:260px;
+border-radius:10px;
+box-shadow:0 5px 15px rgba(0,0,0,0.5);
+transition:0.3s;
+}
+
+.card:hover{
+transform:scale(1.05);
+}
+
+
+/* CARD TITLE */
+
+.card h3{
+color:#ffd700;
+}
+
+
+/* FOOTER */
+
+footer{
+text-align:center;
+padding:20px;
+margin-top:40px;
+font-size:14px;
+}
+
+iframe#pdfViewer {
+    width: 100%;
+    height: 80vh; /* 80% of viewport height */
+    border: none;
+}

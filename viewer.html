@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>View Book | Sir Kalinaki Physics Academy</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        /* PDF container */
+        #pdf-container {
+            width: 100%;
+            max-width: 900px;
+            margin: 20px auto;
+            border: 1px solid #000;
+            padding: 10px;
+            background: rgba(0,0,0,0.7);
+            border-radius: 10px;
+        }
+        canvas {
+            display: block;
+            margin: 0 auto 20px auto;
+            border: 1px solid #444;
+        }
+        #controls {
+            text-align: center;
+            margin-bottom: 15px;
+        }
+        button {
+            padding: 8px 15px;
+            margin: 0 5px;
+            background: #ffd700;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        button:hover {
+            background: white;
+        }
+    </style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="top">
+    <img src="images/logo.png" alt="Logo" class="logo">
+    <h1>Sir Kalinaki Physics Academy</h1>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="topics.html">Physics Notes</a>
+        <a href="books.html">Books</a>
+        <a href="subscribe.html">Subscribe</a>
+        <a href="login.html">Student Login</a>
+        <a href="contact.html">Contact</a>
+    </nav>
+</header>
+
+<!-- PDF VIEWER -->
+<section class="learning">
+    <h2>View Book</h2>
+    <div id="pdf-container">
+        <div id="controls">
+            <button id="prevPage">Previous</button>
+            <span>Page: <span id="pageNum">1</span> / <span id="pageCount">0</span></span>
+            <button id="nextPage">Next</button>
+        </div>
+        <canvas id="pdfCanvas"></canvas>
+    </div>
+</section>
+
+<footer>
+    <p>© 2026 Sir Kalinaki Physics Academy</p>
+</footer>
+
+<!-- PDF.js Library -->
+<script src="js/pdfjs/pdf.js"></script>
+<script>
+    // Get book from URL
+    const urlParams = new URLSearchParams(window.location.search);
+    const book = urlParams.get('book');
+
+    if(!book){
+        alert('No book selected.');
+        window.location.href = "books.html";
+    }
+
+    const url = 'books/' + book;
+
+    // PDF.js setup
+    const pdfjsLib = window['pdfjs-dist/build/pdf'];
+    pdfjsLib.GlobalWorkerOptions.workerSrc = 'js/pdfjs/pdf.worker.js';
+
+    let pdfDoc = null,
+        pageNum = 1,
+        canvas = document.getElementById('pdfCanvas'),
+        ctx = canvas.getContext('2d');
+
+    function renderPage(num){
+        pdfDoc.getPage(num).then(function(page){
+            const viewport = page.getViewport({ scale: 1.2 });
+            canvas.height = viewport.height;
+            canvas.width = viewport.width;
+            const renderContext = { canvasContext: ctx, viewport: viewport };
+            page.render(renderContext);
+            document.getElementById('pageNum').textContent = num;
+        });
+    }
+
+    // Load PDF
+    pdfjsLib.getDocument(url).promise.then(function(pdfDoc_){
+        pdfDoc = pdfDoc_;
+        document.getElementById('pageCount').textContent = pdfDoc.numPages;
+        renderPage(pageNum);
+    }).catch(function(error){
+        alert("Unable to load PDF: " + error.message);
+        window.location.href = "books.html";
+    });
+
+    // Navigation buttons
+    document.getElementById('prevPage').addEventListener('click', function(){
+        if(pageNum <= 1) return;
+        pageNum--;
+        renderPage(pageNum);
+    });
+
+    document.getElementById('nextPage').addEventListener('click', function(){
+        if(pageNum >= pdfDoc.numPages) return;
+        pageNum++;
+        renderPage(pageNum);
+    });
+
+</script>
+
+</body>
+</html>

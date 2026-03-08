@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Sign Up | Sir Kalinaki Physics Academy</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+<!-- HEADER -->
+<header class="top">
+
+    <img src="images/logo.png" alt="Sir Kalinaki Physics Academy Logo" class="logo">
+    <h1>Sir Kalinaki Physics Academy</h1>
+
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="topics.html">Physics Notes</a>
+        <a href="books.html">Books</a>
+        <a href="subscribe.html">Subscribe</a>
+        <a href="login.html">Student Login</a>
+        <a href="contact.html">Contact</a>
+    </nav>
+
+</header>
+
+<!-- SIGNUP SECTION -->
+<section class="learning">
+
+    <h2>Create a New Account</h2>
+
+    <div class="card">
+
+        <form id="signupForm">
+
+            <label>Full Name</label><br>
+            <input type="text" id="fullName" placeholder="Enter your full name" required><br><br>
+
+            <label>Email</label><br>
+            <input type="email" id="email" placeholder="Enter your email" required><br><br>
+
+            <label>Password</label><br>
+            <input type="password" id="password" placeholder="Create a password" required><br><br>
+
+            <button type="submit">Sign Up</button>
+
+        </form>
+
+        <p>Already have an account? <a href="login.html">Login here</a></p>
+
+    </div>
+
+</section>
+
+<!-- FOOTER -->
+<footer>
+    <p>© 2026 Sir Kalinaki Physics Academy</p>
+</footer>
+
+<script>
+document.getElementById("signupForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+    alert("Account created successfully! You can now log in.");
+    this.reset();
+    window.location.href = "login.html";
+});
+</script>
+
+</body>
+</html>
